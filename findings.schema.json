@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["findings"],
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "line", "severity", "category", "claim", "fix"],
+        "properties": {
+          "file":     { "type": "string", "description": "repo-relative path" },
+          "line":     { "type": "integer", "description": "line in the new version; 0 if file-level" },
+          "severity": { "type": "string", "enum": ["blocker", "bug", "nit"] },
+          "category": { "type": "string", "enum": ["correctness", "security", "simplification", "efficiency", "style"] },
+          "claim":    { "type": "string", "description": "one sentence: what is wrong and why" },
+          "fix":      { "type": "string", "description": "one sentence: the concrete change" }
+        }
+      }
+    }
+  }
+}

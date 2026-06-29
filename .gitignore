@@ -1,0 +1,4 @@
+# run outputs — reviews, plans, raw model output, the ledger. Local only.
+runs/
+__pycache__/
+*.pyc
